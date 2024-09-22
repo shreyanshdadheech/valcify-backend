@@ -60,7 +60,7 @@ exports.forgotPassword = async (req, res) => {
 
     const token = await generatePasswordResetToken(user.user_id);
     
-    const resetUrl = `http://localhost/newpassword?token=${token}`;
+    const resetUrl = `http://api.valcify.com/newpassword?token=${token}`;
     const mailData = {
       from: '"Valcify" <noreply@valcify.com>', // Sender address
       to: email,
