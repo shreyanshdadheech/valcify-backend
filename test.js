@@ -9,12 +9,16 @@ const connection = mysql.createConnection({
   port: 50103
 });
 
+const pool = connection.promise();
 // Attempt to connect to the database
 connection.connect((err) => {
   if (err) {
     console.error('Error connecting to the database:', err);
     return;
   }
+
+  pool.query('INSERT INTO users (email, password_hash, role) VALUES ("test123@gmail.com", "test123@gmail.com", "tutor")');
+
   console.log('Successfully connected to the database.');
   
   // Close the connection
