@@ -1,8 +1,6 @@
 // server.js
-
 const express = require('express');
 const app = express();
-
 const userRoutes = require('./routes/userRoutes');
 const authRoutes = require('./routes/authRoutes');
 const tutorRoutes = require('./routes/tutorRoutes');
@@ -31,8 +29,7 @@ const limiter = rateLimit({
     max: 100 // limit each IP to 100 requests per windowMs
 });
 
-const helmet = require('helmet');
-app.use(helmet());
+
 
 const cors = require('cors');
 const certificateModel = require('./models/certificateModel');
