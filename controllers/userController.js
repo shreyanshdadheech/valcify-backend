@@ -68,7 +68,7 @@ exports.signup = async (req, res) => {
         const verificationLink = `${process.env.BASE_URL}/verify-email?token=${token}`;
         console.log(verificationLink);
         // Nodemailer email options
-       const mailOptions = {
+const mailOptions = {
     from: '"Valcify" <no-reply@valcify.com>', // Sender address
     to: email, // List of receivers
     subject: 'Welcome to Valcify - Please Verify Your Account', // Subject line
@@ -97,9 +97,12 @@ exports.signup = async (req, res) => {
         }
         .header {
             background-color: #3f51b5;
-            color: #ffffff;
             padding: 20px;
             text-align: center;
+        }
+        .logo {
+            max-width: 200px;
+            height: auto;
         }
         .content {
             padding: 30px;
@@ -136,10 +139,10 @@ exports.signup = async (req, res) => {
 <body>
     <div class="container">
         <div class="header">
-            <h1 style="color: #ffffff; margin: 0;">Welcome to Valcify</h1>
+            <img src="https://valcify.com/logo.png" alt="Valcify Logo" class="logo">
         </div>
         <div class="content">
-            <h1>Hello,</h1>
+            <h1>Welcome to Valcify</h1>
             <p>Thank you for signing up with Valcify. We're excited to have you on board!</p>
             <p>To get started, please verify your email address by clicking the button below:</p>
             <p style="text-align: center;">
