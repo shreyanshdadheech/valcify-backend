@@ -110,7 +110,85 @@ exports.verifyEmail = async (req, res) => {
         // Mark email as verified
         await userModel.verifyEmail(tokenData.user_id);
 
-        res.json({ message: 'Email verified successfully' });
+        res.send(`
+            <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Verification Successful</title>
+    <style>
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffffff;
+            color: #000000;
+        }
+        .container {
+            text-align: center;
+            padding: 2rem;
+            max-width: 90%;
+            width: 400px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+        p {
+            margin-top: 1rem;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        #countdown {
+            font-weight: bold;
+            color: #3f51b5; /* Indigo */
+        }
+        a {
+            color: #3f51b5; /* Indigo */
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+        a:hover {
+            opacity: 0.7;
+        }
+        .divider {
+            height: 1px;
+            background-color: #e0e0e0;
+            margin: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Email Verified</h1>
+        <p>Your email has been successfully verified.</p>
+        <div class="divider"></div>
+        <p>Redirecting to signup page in <span id="countdown">3</span> seconds</p>
+        <p>If you are not redirected, <a href="/signup">click here</a>.</p>
+    </div>
+
+    <script>
+        let count = 3;
+        const countdownElement = document.getElementById('countdown');
+        const countdownTimer = setInterval(() => {
+            count--;
+            countdownElement.textContent = count;
+            if (count <= 0) {
+                clearInterval(countdownTimer);
+                window.location.href = '/signup';
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
+            
+            
+            `);
     } catch (error) {
         console.error('Error in verifyEmail:', error);
         res.status(500).json({ error: 'Server error' });
