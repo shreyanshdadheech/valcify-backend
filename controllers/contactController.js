@@ -1,4 +1,5 @@
-require('dotenv').config();
+const axios = require('axios');
+
 const nodemailer = require('nodemailer');
 
 // Create nodemailer transporter using Gmail credentials
@@ -12,7 +13,7 @@ const transporter = nodemailer.createTransport({
 
 // Controller to handle contact form submission
 const sendContactMessage = async (req, res) => {
-  const { name, email, message } = req.body;
+  const { name, email, message,recaptchaToken } = req.body;
 
   // Validate request body
   if (!name || !email || !message) {
@@ -31,6 +32,16 @@ const sendContactMessage = async (req, res) => {
   };
 
   try {
+   const recaptchaResponse = await axios.post(`https://www.google.com/recaptcha/api/siteverify`, {}, {
+      params: {
+        secret: process.env.RECAPTCHA_SECRET_KEY, // Your reCAPTCHA secret key
+        response: recaptchaToken, // reCAPTCHA token from the client
+      }
+    });
+
+    if (!recaptchaResponse.data.success) {
+      return res.status(400).json({ error: 'reCAPTCHA verification failed.' });
+    }
     // Send email using nodemailer
     await transporter.sendMail(mailOptions);
     return res.status(200).json({ message: 'Message sent successfully' });
