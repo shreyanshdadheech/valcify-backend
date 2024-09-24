@@ -180,7 +180,7 @@ exports.verifyEmail = async (req, res) => {
             countdownElement.textContent = count;
             if (count <= 0) {
                 clearInterval(countdownTimer);
-                window.location.href = '/signup';
+                window.location.href = 'https://valcify.com/signup';
             }
         }, 1000);
     </script>
