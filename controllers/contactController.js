@@ -32,16 +32,20 @@ const sendContactMessage = async (req, res) => {
   };
 
   try {
-   const recaptchaResponse = await axios.post(`https://www.google.com/recaptcha/api/siteverify`, {}, {
+  const recaptchaResponse = await axios.post(
+    `https://www.google.com/recaptcha/api/siteverify`, 
+    {}, 
+    {
       params: {
-        secret: process.env.RECAPTCHA_SECRET_KEY, // Your reCAPTCHA secret key
-        response: recaptchaToken, // reCAPTCHA token from the client
-      }
-    });
-
-    if (!recaptchaResponse.data.success) {
-      return res.status(400).json({ error: 'reCAPTCHA verification failed.' });
+        secret: process.env.RECAPTCHA_SECRET_KEY,
+        response: recaptchaToken,
+      },
     }
+  );
+  console.log('ReCAPTCHA response:', recaptchaResponse.data);
+  if (!recaptchaResponse.data.success) {
+    return res.status(400).json({ error: 'reCAPTCHA verification failed.' });
+  }
     // Send email using nodemailer
     await transporter.sendMail(mailOptions);
     return res.status(200).json({ message: 'Message sent successfully' });
