@@ -1,6 +1,5 @@
 // controllers/userController.js
 const nodemailer = require('nodemailer');
-const axios = require('axios');
 
 const jwt = require('jsonwebtoken');
 const userModel = require('../models/userModel');
@@ -26,7 +25,7 @@ const transporter = nodemailer.createTransport({
 
 // Signup function with email verification
 exports.signup = async (req, res) => {
-    const { email, password, role,recaptchaToken } = req.body;
+    const { email, password, role } = req.body;
   // Input validation
     if (!email || !password || !role) {
         return res.status(400).json({ error: 'All fields are required' });
@@ -53,16 +52,6 @@ exports.signup = async (req, res) => {
         return res.status(400).json({ error: 'Invalid role' });
     }
     try {
-         const recaptchaResponse = await axios.post(`https://www.google.com/recaptcha/api/siteverify`, {}, {
-      params: {
-        secret: process.env.RECAPTCHA_SECRET_KEY, // Your reCAPTCHA secret key
-        response: recaptchaToken, // reCAPTCHA token from the client
-      }
-    });
-
-    if (!recaptchaResponse.data.success) {
-      return res.status(400).json({ error: 'reCAPTCHA verification failed.' });
-    }
         // Check if user already exists
         const existingUser = await userModel.getUserByEmail(email);
         if (existingUser) {
