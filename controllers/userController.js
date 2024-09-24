@@ -68,13 +68,97 @@ exports.signup = async (req, res) => {
         const verificationLink = `${process.env.BASE_URL}/verify-email?token=${token}`;
         console.log(verificationLink);
         // Nodemailer email options
-        const mailOptions = {
-            from: '"Valcify" <no-reply@valcify.com>', // Sender address
-            to: email, // List of receivers
-            subject: 'Please verify your Valcify account', // Subject line
-            text: `Please verify your email by clicking the link: ${verificationLink}`, // Plain text body
-            html: `<h1>Account Verification</h1><p>Please verify your email by clicking <a href="${verificationLink}">here</a>.</p>`, // HTML body
-        };
+       const mailOptions = {
+    from: '"Valcify" <no-reply@valcify.com>', // Sender address
+    to: email, // List of receivers
+    subject: 'Welcome to Valcify - Please Verify Your Account', // Subject line
+    text: `Welcome to Valcify! Please verify your email by clicking the link: ${verificationLink}`, // Plain text body
+    html: `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Valcify - Account Verification</title>
+    <style>
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333333;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+        }
+        .header {
+            background-color: #3f51b5;
+            color: #ffffff;
+            padding: 20px;
+            text-align: center;
+        }
+        .content {
+            padding: 30px;
+            background-color: #ffffff;
+        }
+        h1 {
+            color: #3f51b5;
+            font-size: 24px;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+        p {
+            margin-bottom: 15px;
+        }
+        .button {
+            display: inline-block;
+            background-color: #3f51b5;
+            color: #ffffff !important;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .footer {
+            background-color: #f5f5f5;
+            color: #757575;
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 style="color: #ffffff; margin: 0;">Welcome to Valcify</h1>
+        </div>
+        <div class="content">
+            <h1>Hello,</h1>
+            <p>Thank you for signing up with Valcify. We're excited to have you on board!</p>
+            <p>To get started, please verify your email address by clicking the button below:</p>
+            <p style="text-align: center;">
+                <a href="${verificationLink}" class="button">Verify Your Email</a>
+            </p>
+            <p>If the button above doesn't work, you can also copy and paste the following link into your browser:</p>
+            <p style="word-break: break-all;">${verificationLink}</p>
+            <p>If you didn't create an account with Valcify, please ignore this email.</p>
+            <p>Best regards,<br>The Valcify Team</p>
+        </div>
+        <div class="footer">
+            <p>&copy; 2023 Valcify. All rights reserved.</p>
+            <p>This is an automated email, please do not reply.</p>
+        </div>
+    </div>
+</body>
+</html>
+    `, // HTML body
+};
 
         // Send email using nodemailer
         transporter.sendMail(mailOptions, (error, info) => {
